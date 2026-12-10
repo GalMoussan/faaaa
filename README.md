@@ -8,7 +8,22 @@ A tiny macOS menu bar app: press a key combo you choose, anywhere, and your Mac 
 
 ## Install
 
-### From source (recommended)
+### Download (easiest)
+
+1. Download **[Faaa.zip](https://github.com/GalMoussan/faaaa/releases/latest/download/Faaa.zip)** from the [latest release](https://github.com/GalMoussan/faaaa/releases/latest).
+2. Unzip it and drag **Faaa.app** into **Applications**.
+3. Open it. macOS will block it because the app isn't signed with a paid Apple Developer ID.
+4. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to Faaa.
+
+Or, from Terminal, remove the download quarantine instead of steps 3–4:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Faaa.app
+```
+
+The same steps work for a `Faaa.zip` someone sent you directly.
+
+### From source
 
 Requires the Xcode Command Line Tools (`xcode-select --install`).
 
@@ -18,19 +33,7 @@ cd faaaa
 ./build.sh install
 ```
 
-This builds the app, moves it to `/Applications/Faaa.app`, and launches it. Run the same command again to update after pulling changes.
-
-### From a `Faaa.zip` someone sent you
-
-1. Unzip it and drag **Faaa.app** into **Applications**.
-2. Open it. macOS will block it because the app isn't signed with a paid Apple Developer ID.
-3. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to Faaa.
-
-Or, from Terminal, remove the download quarantine instead of steps 2–3:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/Faaa.app
-```
+This builds the app, moves it to `/Applications/Faaa.app`, and launches it. Run the same command again to update after pulling changes. Apps you build yourself aren't quarantined, so there's no security prompt.
 
 ## Use
 
@@ -75,7 +78,7 @@ Choose any sound in the **Sound** menu to switch to it (it plays once as a previ
 SOUND=/path/to/other.wav ./build.sh   # use a different built-in sound
 ```
 
-`Faaa.zip` is what you send to friends (see [From a `Faaa.zip`](#from-a-faaazip-someone-sent-you)).
+`Faaa.zip` is what you send to friends or attach to a GitHub release (see [Download](#download-easiest)).
 
 ## Uninstall
 
